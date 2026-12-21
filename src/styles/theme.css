@@ -1,0 +1,172 @@
+/* Toki by Vevlins, adapted for Astro. See LICENSE. */
+@font-face {
+  font-family: UnifrakturMaguntia;
+  src: url("/font/rachel.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Coustard;
+  src: url("/font/navigation.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --background: #f9f9f9;
+  --paper: #fff;
+  --title: #333;
+  --muted: #666;
+  --hover: #9c9c9c;
+  --line: #ccc;
+  --accent: #6c7a89;
+  --quote: #f7f9fa;
+  --shade: #f8f9f9;
+  --code: #eee;
+  --code-text: #555;
+  --ui: "Gentium Book Basic", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif", source-han-serif-sc, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1e1e1e;
+    --paper: #292929;
+    --title: #ccc;
+    --muted: #ccc;
+    --line: #666;
+    --accent: #ccc;
+    --quote: #252525;
+    --shade: #252525;
+    --code: #303030;
+    --code-text: #ccc;
+  }
+}
+html { height: 100%; font-size: 16px; }
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0 1em;
+  display: flex;
+  flex-flow: column;
+  background: var(--background);
+  font: 400 1rem/1.65 var(--ui);
+}
+main { position: relative; flex: 1; }
+a { color: var(--muted); }
+a:hover { color: var(--hover); }
+svg { vertical-align: middle; }
+::selection { background: var(--title); color: var(--paper); }
+[hidden] { display: none !important; }
+
+.header { text-align: center; font-family: Coustard, serif; }
+.header > div { display: flex; justify-content: center; }
+.header .title {
+  font-family: UnifrakturMaguntia, serif;
+  font-size: 5rem;
+  font-weight: 200;
+  color: var(--title);
+  border-bottom: 1px dotted var(--line);
+  text-decoration: none;
+}
+.motto { margin: 1em 0; font-size: .8rem; font-weight: 500; }
+.navbar { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 .25em; margin-bottom: 2em; }
+.navbar > * {
+  font: inherit;
+  padding: .4em .8em;
+  background: transparent;
+  border: none;
+  color: var(--title);
+  text-decoration: none;
+  cursor: pointer;
+}
+.navbar [aria-current] { color: #607d8b; }
+.navbar a:hover, .search:hover { color: var(--hover); }
+.navbar input { width: 12em; text-align: center; cursor: text; }
+
+.post {
+  max-width: 50em;
+  margin: 0 auto 2em;
+  padding: 2em;
+  background: var(--paper);
+  box-shadow: 0 0 12px rgb(0 0 0 / 5%);
+}
+.post > h1 { margin: 0; display: flex; justify-content: center; }
+.post .title {
+  font-family: var(--ui);
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--title);
+  text-decoration: none;
+  margin-bottom: .3em;
+}
+.post > .title { display: flex; justify-content: center; overflow-wrap: anywhere; }
+.post .title h1 { font-weight: inherit; }
+.post a.title:hover { color: var(--muted); }
+.meta { display: flex; justify-content: center; gap: .8em; margin: 1em; }
+.meta > * { font-size: .8rem; color: var(--muted); }
+.meta time { white-space: nowrap; }
+.tag-list a { margin-left: .5em; text-decoration: none; }
+.continue { display: flex; justify-content: center; }
+.continue a, .more a { font-size: .8rem; text-decoration: none; border-bottom: 1px dotted var(--line); }
+
+.post .content {
+  font-family: Newsreader, "Clear Han Serif", "Songti SC", SimSun, serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-align: justify;
+  overflow-wrap: break-word;
+  margin: 2em 0;
+}
+.content :is(h1,h2,h3,h4,h5,h6) { color: var(--title); border-bottom: 1px solid var(--accent); font-weight: 400; }
+.content h1 { font-size: 1.5rem; }
+.content :is(strong,b) { font-weight: 400; text-decoration: underline; text-underline-offset: .18em; }
+.content th { font-weight: 400; }
+.content a { padding: .1em; }
+.content .headerlink { text-decoration: none; }
+.content :is(h1,h2,h3) .headerlink::before { content: '#'; }
+.content :is(img,video,svg) { max-width: 100%; }
+.content img { display: block; max-height: 50vh; margin: 1em auto; }
+.content blockquote { border-left: .4em solid var(--accent); background: var(--quote); padding: .3em .5em .3em 1em; margin: .5em 0; }
+.content :is(pre,code) {
+  font: .9rem/1.65 "Source Code Pro", Consolas, Monaco, Menlo, monospace;
+  background: var(--code);
+  color: var(--code-text);
+}
+.content pre { overflow: auto; padding: .6em; margin: 0 2px; text-align: left; }
+.content :not(pre) > code { margin: 0 2px; padding: .1em .2em; border-radius: 3px; }
+.content hr { border: 0; border-bottom: 2px dashed var(--line); }
+.content table { border-collapse: collapse; background: var(--shade); max-width: 100%; display: block; overflow-x: auto; }
+.content :is(th,td) { border: 1px solid var(--line); padding: .3em .5em; }
+.content tr:nth-child(even) { background: var(--code); }
+
+.copyright {
+  border-left: 8px solid var(--accent);
+  padding: 1em;
+  margin: 3em 0 .5em;
+  overflow-wrap: anywhere;
+  background: var(--shade);
+}
+.copyright a { text-decoration: none; }
+.outdated { margin-top: 1.65em; }
+.more { display: flex; justify-content: space-between; gap: 1em; max-width: 64rem; margin: auto; }
+.more a, .post-item .title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.more a[rel=next] { margin-left: auto; }
+.archive { max-width: 50em; margin: auto; padding: 1em; color: var(--title); }
+.year { font-weight: 400; font-size: 1.5rem; text-align: center; margin: 1em; }
+.post-item { padding: .2em 0; display: flex; justify-content: space-between; }
+.post-item time { margin-right: 1em; white-space: nowrap; }
+.post-item .title { color: var(--title); text-decoration: none; border-bottom: 1px dotted var(--line); }
+.search-items { flex: 1; width: min(50em, 100% - 2em); font-family: "Gentium Book Basic", "Noto Serif CJK SC", "Noto Search", serif; }
+.page-nav { text-align: center; font-size: .8rem; padding: .5em; margin: 2em 0; font-weight: 700; }
+.page-nav > * { display: inline-block; margin-right: .5em; padding: .5em; border-bottom: 1px dotted var(--line); text-decoration: none; }
+.page-nav a { color: var(--accent); }
+.go-to-top-wrapper { position: absolute; top: 100vh; bottom: -3em; right: 0; width: 3em; pointer-events: none; }
+.go-to-top { position: sticky; top: calc(100vh - 3rem); pointer-events: auto; display: inline-block; font-size: 2rem; }
+.footer { width: fit-content; margin: 0 auto; padding: 2.5em 0; font-size: .8rem; }
+.footer a { text-decoration: none; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 45em) {
+  html { font-size: .9rem; }
+  body { padding: 0; }
+  .post { padding: 1.2em; }
+  .post .content { margin: 0; }
+  .more { padding: 0 1em; }
+}

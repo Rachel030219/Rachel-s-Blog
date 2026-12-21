@@ -1,0 +1,57 @@
+---
+import { title, author, description } from '../lib/blog'
+import Icon from '../components/Icon.astro'
+import '../styles/theme.css'
+
+interface Props { title?: string, description?: string, noindex?: boolean }
+const links = [
+  ['Home', '/'], ['Archives', '/archives/'], ['RSS', '/atom.xml'],
+  ['About', 'https://rachelt.one'], ['Links', 'https://rachelt.one'],
+]
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content={author} />
+    <meta name="description" content={Astro.props.description ?? description} />
+    <meta name="generator" content={Astro.generator} />
+    {Astro.props.noindex && <meta name="robots" content="noindex" />}
+    <title>{Astro.props.title ? Astro.props.title + ' | ' + title : title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="alternate" type="application/atom+xml" title={title} href="/atom.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="preload" as="font" type="font/woff2" href="/font/rachel.woff2" crossorigin />
+    {import.meta.env.DEV && <link rel="stylesheet" href="/font/development.css" />}
+  </head>
+  <body>
+    <header class="header" id="header">
+      <div><a class="title" href="/">Rachel</a></div>
+      <div class="motto">Where Dreams Converge</div>
+      <nav class="navbar" aria-label="主导航">
+        {links.map(([label, href]) =>
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+        )}
+        <button type="button" class="search" aria-controls="results" aria-expanded="false">Search →</button>
+        <input type="search" class="search-input" placeholder="Search..." aria-label="搜索文章" hidden />
+      </nav>
+    </header>
+    <main>
+      <slot />
+      <div class="go-to-top-wrapper">
+        <a href="#header" aria-label="返回顶部" class="go-to-top"><Icon name="up" /></a>
+      </div>
+    </main>
+    <section id="results" class="archive search-items" aria-live="polite" hidden></section>
+    <footer class="footer">
+      ©️2017-2021 <a href="https://github.com/Vevlins/toki">Toki</a> by Vevlins<br />
+      Proudly powered by <a href="https://astro.build/">Astro</a>
+    </footer>
+    <script>
+      import '../lib/search'
+    </script>
+  </body>
+</html>

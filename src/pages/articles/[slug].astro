@@ -1,0 +1,37 @@
+---
+import { author, posts, standalone, type Article } from '../../lib/blog'
+import { markdown } from '../../lib/markdown'
+import Layout from '../../layouts/Layout.astro'
+import Meta from '../../components/Meta.astro'
+
+interface Props { post: Article, prev?: Article, next?: Article }
+export async function getStaticPaths() {
+  const listed = await posts()
+  return [...listed, ...await standalone()].map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, prev: post.listed ? listed[i - 1] : undefined, next: post.listed ? listed[i + 1] : undefined },
+  }))
+}
+
+const { post, prev, next } = Astro.props
+const { html, summary } = markdown(post)
+const permalink = new URL(post.path, Astro.site).href
+---
+<Layout title={post.title} description={summary} noindex={!post.sitemap}>
+  <article class="post">
+    <div class="title"><h1>{post.title}</h1></div>
+    <Meta post={post} />
+    <div class="content" set:html={html} />
+    <aside class="copyright">
+      <div>本文作者: {author}</div>
+      <div>本文链接: <a class="permalink" href={permalink}>{permalink}</a></div>
+      <div>版权声明: 本博客所有文章除特别声明外，均采用许可协议 CC BY-NC-SA 3.0 。转载请注明出处！</div>
+      <div class="outdated">本文写于 {post.day.replaceAll('-', '/')} （年月日），若所描述的内容与最新情况存在差异，请以最新情况为准。</div>
+    </aside>
+  </article>
+  {(prev || next) && <nav class="more" aria-label="相邻文章">
+    {prev && <a rel="prev" href={prev.path}>← {prev.title}</a>}
+    {next && <a rel="next" href={next.path}>{next.title} →</a>}
+  </nav>}
+  <div class="more"><a href={permalink + '#comments'}>前往原文查看评论 →</a></div>
+</Layout>

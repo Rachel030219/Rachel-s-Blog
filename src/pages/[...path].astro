@@ -1,0 +1,65 @@
+---
+import { pageSize, posts, tagPath, type Article } from '../lib/blog'
+import { markdown } from '../lib/markdown'
+import Layout from '../layouts/Layout.astro'
+import Meta from '../components/Meta.astro'
+import Paginator from '../components/Paginator.astro'
+
+interface Props {
+  items: Article[]
+  base: string
+  title?: string
+  current: number
+  total: number
+}
+
+export async function getStaticPaths() {
+  const all = await posts()
+  const groups = new Map<string, { title?: string, items: Article[] }>()
+  groups.set('/', { items: all })
+  groups.set('/archives/', { title: 'Archives', items: all })
+  function add(base: string, post: Article, title = 'Archives') {
+    if (!groups.has(base)) groups.set(base, { title, items: [] })
+    groups.get(base)!.items.push(post)
+  }
+  for (const post of all) {
+    const [year, month] = post.day.split('-')
+    add(`/archives/${year}/`, post)
+    add(`/archives/${year}/${month}/`, post)
+    for (const tag of post.tags) add(tagPath(tag), post, 'Tag: ' + tag)
+  }
+
+  return [...groups].flatMap(([base, { title, items }]) => {
+    const total = Math.ceil(items.length / pageSize)
+    return Array.from({ length: total }, (_, index) => {
+      const path = base + (index ? 'page/' + (index + 1) + '/' : '')
+      return {
+        params: { path: path.slice(1, -1) || undefined },
+        props: { base, title, items: items.slice(index * pageSize, (index + 1) * pageSize), current: index + 1, total },
+      }
+    })
+  })
+}
+const { items, base, title, current, total } = Astro.props
+---
+<Layout title={title}>
+  {base === '/' ?
+    <section class="posts">
+      {items.map(post => <article class="post">
+        <h1><a class="title" href={post.path}>{post.title}</a></h1>
+        <Meta post={post} />
+        <div class="content" set:html={markdown(post).excerpt} />
+        <div class="continue"><a href={post.path}>继续阅读 →</a></div>
+      </article>)}
+    </section>
+    : <section class="archive">
+      {items.map((post, i) => <>
+        {post.day.slice(0, 4) !== items[i-1]?.day.slice(0, 4) && <h2 class="year">{post.day.slice(0, 4)}</h2>}
+        <div class="post-item">
+          <time datetime={post.day}>{post.day.slice(5)}</time>
+          <a class="title" href={post.path}>{post.title}</a>
+        </div>
+      </>)}
+    </section>}
+  <Paginator base={base} current={current} total={total} />
+</Layout>

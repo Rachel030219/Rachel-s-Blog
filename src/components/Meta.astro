@@ -1,0 +1,13 @@
+---
+import { tagPath, type Article } from '../lib/blog'
+import Icon from './Icon.astro'
+interface Props { post: Article }
+const { post } = Astro.props
+---
+<div class="meta">
+  <time datetime={post.date.toISOString()}><Icon name="calendar" /> {post.day}</time>
+  {post.tags.length > 0 && <div class="tag-list">
+    <Icon name="tag" />
+    {[...post.tags].sort().map(tag => <a class="tag-list-link" rel="tag" href={tagPath(tag)}>{tag}</a>)}
+  </div>}
+</div>
