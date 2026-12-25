@@ -8,7 +8,6 @@
   src: url("/font/UnifrakturMaguntia.ttf");
   font-display: swap;
 }
-@import url("https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap");
 html {
   height: 100%;
   font-size: 16px;
@@ -17,8 +16,8 @@ body {
   margin: 0;
   height: 100%;
   background-color: #f9f9f9;
-  font-family: 'Gentium Book Basic', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
-  font-weight: 400;
+  font-family: 'Newsreader', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
+  font-weight: 450;
   line-height: 1.65;
   padding: 0 1em;
   display: flex;
@@ -186,7 +185,6 @@ main {
 .post .title {
   text-align: center;
   font-size: 1.8rem;
-  font-family: 'Gentium Book Basic', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
   text-decoration: none;
   color: #333;
   font-weight: 900;
@@ -200,9 +198,7 @@ main {
 }
 .post .content {
   display: block;
-  font-weight: 400;
   font-size: 1.1rem;
-  font-family: 'Gentium Book Basic', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
   text-align: justify;
   margin: 2em 0;
 }
@@ -240,15 +236,6 @@ main {
 }
 .post .content strong {
   font-weight: 700;
-}
-.post .content body {
-  font-size: 1rem;
-  font-family: 'Gentium Book Basic', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
-  font-weight: 400;
-  text-align: justify;
-  line-height: 1.5;
-  background-color: #fff;
-  padding: 2em 0;
 }
 .post .content h1,
 .post .content h2,
@@ -515,7 +502,6 @@ a#more {
 .page-nav {
   text-align: center;
   font-size: 0.8rem;
-  font-family: 'Gentium Book Basic', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
   padding: 0.5em;
   margin: 2em 0;
   font-weight: 700;
@@ -668,8 +654,6 @@ a#more {
   display: flex;
   padding: 1em;
   font-size: 1rem;
-  font-family: 'Gentium Book Basic', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
-  font-weight: 400;
   border-left: 8px solid #6c7a89;
   margin: 0.5em 0 !important;
   margin-top: 3em !important;
@@ -770,7 +754,7 @@ a#more {
   font-size: 0.8rem;
   padding: 0.4em 0.9em;
   border-radius: 0.3em;
-  font-weight: 400;
+  font-weight: inherit;
   outline: none;
 }
 .tip button:active {
