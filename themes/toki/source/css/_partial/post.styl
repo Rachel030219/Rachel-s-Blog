@@ -17,12 +17,11 @@
   .title{
     text-align: center;
     font-size: 1.8rem  
-    font-family: 'Gentium Book Basic', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
     text-decoration: none
     color: regular-dark
-    font-weight: 900
+    font-weight: title-weight
     h1 {
-      font-weight: 900
+      font-weight: title-weight
     }
     margin-bottom: .3em
   }
@@ -32,17 +31,15 @@
 
   .content{
     display:block 
-    font-weight: 400
     font-size: 1.1rem 
-    font-family: 'Gentium Book Basic', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
     text-align: justify;
     margin: 2em 0
     h1{
       font-size: 1.5rem
-      font-weight: 900
+      font-weight: title-weight
     }
     h2,h3,h4,h5,h6{
-      font-weight: 700
+      font-weight: emphasis-weight
     }
     a:link , a:active , a:visited{
       color: regular-grey
@@ -64,7 +61,7 @@
       max-width: 100%;
     }
     strong {
-      font-weight: 700;
+      font-weight: emphasis-weight;
     }
     //markdown语法设置
     @import "markdown";
