@@ -1,3 +1,76 @@
+// Preload remaining lazy images in the background after the page has loaded,
+// so scrolling shows the real images instead of loading placeholders.
+(function () {
+    var queue = Array.prototype.slice.call(document.querySelectorAll('img[data-original]'));
+    if (!queue.length) return;
+
+    var MAX_CONCURRENT = 4;
+    var active = 0;
+    var cursor = 0;
+    var pumping = false;
+
+    function inViewport(el) {
+        var rect = el.getBoundingClientRect();
+        return rect.top <= window.innerHeight * 1.5 && rect.bottom >= -window.innerHeight * 0.5;
+    }
+
+    function load(el) {
+        if (!el.hasAttribute('data-original') || el.dataset.loaded) return;
+        var src = el.getAttribute('data-original');
+        el.dataset.loaded = 'pending';
+        active++;
+
+        var img = new Image();
+        img.onload = function () {
+            el.src = src;
+            el.removeAttribute('data-original');
+            el.dataset.loaded = 'true';
+            img.onload = img.onerror = null;
+            active--;
+            pump();
+        };
+        img.onerror = function () {
+            el.src = src;
+            el.removeAttribute('data-original');
+            el.dataset.loaded = 'error';
+            img.onload = img.onerror = null;
+            active--;
+            pump();
+        };
+        img.src = src;
+    }
+
+    function pump() {
+        if (pumping) return;
+        pumping = true;
+        while (active < MAX_CONCURRENT && cursor < queue.length) {
+            load(queue[cursor++]);
+        }
+        pumping = false;
+    }
+
+    // If the user scrolls before background preloading reaches an image,
+    // prioritize images near the current viewport immediately.
+    var scrollScheduled = false;
+    function prioritizeVisible() {
+        scrollScheduled = false;
+        for (var i = 0; i < queue.length; i++) {
+            var el = queue[i];
+            if (el.hasAttribute('data-original') && !el.dataset.loaded && inViewport(el)) {
+                load(el);
+            }
+        }
+    }
+    window.addEventListener('scroll', function () {
+        if (!scrollScheduled) {
+            scrollScheduled = true;
+            window.requestAnimationFrame(prioritizeVisible);
+        }
+    }, { passive: true });
+
+    pump();
+})();
+
 // prepare for search
 let contentJSON = null;
 
