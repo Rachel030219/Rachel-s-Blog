@@ -22,6 +22,23 @@ emphasis-weight = 700
     src: url("/font/UnifrakturMaguntia.ttf");
     font-display: swap;
 }
+// 中文标点（破折号、省略号、弯引号、间隔号）交给思源宋体渲染，
+// 避免被 Newsreader 的 latin 子集 (U+0000-00FF / U+2000-206F) 接管。
+// src 1: 只含这 7 个标点字形的 2.6 KB 子集，来自 Google Fonts 的 text 子集接口：
+//        https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@200..900&text=—…“”‘’·
+//        （text 参数需做 URL 编码，如 encodeURIComponent("—…“”‘’·")）
+// src 2: Noto Serif SC 完整 latin 分片（33 KB），作为 1 失效时的兜底
+// src 3: 本机安装的字体
+@font-face {
+    font-family: "Noto Serif SC Punct";
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("https://fonts.gstatic.cn/l/font?kit=H4chBXePl9DZ0Xe7gG9cyOj7oqOEf_Lc9FmEgTTSCoU2Owp1l60eo8Zs&skey=37fe335b8fd815cc&v=v36") format("woff2"),
+         url("https://fonts.gstatic.cn/s/notoserifsc/v36/H4chBXePl9DZ0Xe7gG9cyOj7kqGWbg.woff2") format("woff2"),
+         local("Noto Serif SC");
+    unicode-range: U+00B7, U+2014, U+2018-2019, U+201C-201D, U+2026;
+}
 
 html{
     height: 100%
@@ -31,7 +48,7 @@ body{
     margin:0
     height: 100%
     background-color: back-color
-    font-family: 'Newsreader', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
+    font-family: 'Noto Serif SC Punct', 'Newsreader', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
     font-weight: body-weight;
     line-height: 1.65;
     padding:0 1em;
