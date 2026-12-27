@@ -8,6 +8,14 @@
   src: url("/font/UnifrakturMaguntia.ttf");
   font-display: swap;
 }
+@font-face {
+  font-family: "Noto Serif SC Punct";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.cn/l/font?kit=H4chBXePl9DZ0Xe7gG9cyOj7oqOEf_Lc9FmEgTTSCoU2Owp1l60eo8Zs&skey=37fe335b8fd815cc&v=v36") format("woff2"), url("https://fonts.gstatic.cn/s/notoserifsc/v36/H4chBXePl9DZ0Xe7gG9cyOj7kqGWbg.woff2") format("woff2"), local("Noto Serif SC");
+  unicode-range: U+00B7, U+2014, U+2018-2019, U+201C-201D, U+2026;
+}
 html {
   height: 100%;
   font-size: 16px;
@@ -16,7 +24,7 @@ body {
   margin: 0;
   height: 100%;
   background-color: #f9f9f9;
-  font-family: 'Newsreader', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
+  font-family: 'Noto Serif SC Punct', 'Newsreader', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', source-han-serif-sc, serif;
   font-weight: 450;
   line-height: 1.65;
   padding: 0 1em;

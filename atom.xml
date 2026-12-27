@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, Rachel030219</rights>
   <subtitle>Where dreams converge</subtitle>
   <title>Rachel's Blog | Rachel030219</title>
-  <updated>2026-12-26T01:34:44.819Z</updated>
+  <updated>2026-12-27T02:35:47.007Z</updated>
   <entry>
     <author>
       <name>Rachel030219</name>
@@ -30,7 +30,7 @@
 <p>前路茫茫，唯独可以确定的是，我不会再次踏入同一条河流。在正式离开前，我决定写下一些文字，作为对两年北京生活最后的回忆。</p>]]>
     </summary>
     <title>我依然在遵从内心地做出决定</title>
-    <updated>2026-12-26T01:34:44.819Z</updated>
+    <updated>2026-12-27T02:35:47.007Z</updated>
   </entry>
   <entry>
     <author>
@@ -57,7 +57,7 @@
 <p>理论很美好，对吧？但实际的实现却很矬：</p>]]>
     </summary>
     <title>补遗：色彩空间，ICC 与颜色管理</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -81,7 +81,7 @@
 </blockquote>]]>
     </summary>
     <title>2023，另一个角度</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -102,7 +102,7 @@
 <p>触动我的则主要是群友的博客： <a href="https://www.wavechaser.xyz/optics-imaging-zh/2020/1/abyss-p1-hanabi">《「所谓玄学」Part I：给色彩，打上花火》</a> 。在这篇博客里，群友波波通过限定环境标板测试与实拍测试，证明了色彩的可量化性，并且通过标板的测试结果，成功解释了不同镜头在实拍测试中的表现。然而，中国计量科学研究院、标板、严格到色温的光照条件，这些名词离普通人都太远了。有没有办法直接从照片获得色彩分布呢？</p>]]>
     </summary>
     <title>色彩可视化：从图片制作 CIE 1931 色谱</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -126,7 +126,7 @@
 <h2 id="原理：从-Netfilter-说起"><a href="#原理：从-Netfilter-说起" class="headerlink" title="原理：从 Netfilter 说起"></a>原理：从 Netfilter 说起</h2>]]>
     </summary>
     <title>nftables 入门：从配置文件到端口转发</title>
-    <updated>2026-12-26T01:34:44.818Z</updated>
+    <updated>2026-12-27T02:35:47.006Z</updated>
   </entry>
   <entry>
     <author>
@@ -147,7 +147,7 @@
 <p>除此之外，可能是由于安全模块仍在工作，直接读取手机的 ID 得到的值不是固定的 <code>01, 02, 03, 04</code> ，而是 <code>08, XX, XX, XX</code> ，其中后三位完全随机，难以直接全文搜索替换。由此看来，唯一能够实现这一功能的方式，就是自行提取、修改系统的 NFC 配置，再将其刷回。我将我的解决办法记录于此，希望能对你有所帮助。</p>]]>
     </summary>
     <title>在 MIUI EEA 上自己动手实现 NFC 卡模拟</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -170,7 +170,7 @@
 <h2 id="瓦尔特-·-本雅明"><a href="#瓦尔特-·-本雅明" class="headerlink" title="瓦尔特 · 本雅明"></a>瓦尔特 · 本雅明</h2><p>理解一本书前提是理解作者，《摄影小史》也不例外。如果用一句话为作者定性，瓦尔特 · 本雅明 (1892-1940) 是一位隶属于法兰克福学派、笃信西方马克思主义的犹太人、文化理论家。如此便算是交代了历史背景，足以理解本书的写作意图与作者许多观念的形成原因。本节还会简述一些与他相关的重大事件，它们摘译自斯坦福大学哲学百科全书 <a href="https://plato.stanford.edu/entries/benjamin/">瓦尔特 · 本雅明词条</a> ，若是不感兴趣，直接跳到下一段也无妨。</p>]]>
     </summary>
     <title>在时代中心呼唤艺术——从《摄影小史》谈起</title>
-    <updated>2026-12-26T01:34:44.818Z</updated>
+    <updated>2026-12-27T02:35:47.006Z</updated>
   </entry>
   <entry>
     <author>
@@ -192,7 +192,7 @@
 <h2 id="定位问题"><a href="#定位问题" class="headerlink" title="定位问题"></a>定位问题</h2><p>已知是时区问题，首先就要弄清楚 Google Photos 如何确定时区。根据 Google 到的相关资料，Google Photos 会优先使用照片的 GPS 位置来确定时区，其次是照片 Exif 中包含的时区信息。然而，发布于 2016 年的 <a href="https://www.cipa.jp/std/documents/download_e.html?DC-008-Translation-2016-E">Exif v2.31</a> 才正式加入时区偏移值，2016 年以前发售的相机自然不会支持。在没有 GPS 也没有时区的情况下，Google Photos 会使用多个办法估计照片的预计位置，例如其它设备的位置、具有相似内容的照片的拍摄位置等，没有启用预计位置时，它的时区判断依据就变成了 <strong>上传 IP</strong> 。</p>]]>
     </summary>
     <title>解决 Google Photos 备份照片的时区异常</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -216,7 +216,7 @@
 <p>寒假将至那几天，在五一广场旁某个酒店，我用《紫罗兰永恒花园》，试图告诉另一个人也告诉自己，什么是爱、如何去爱；在过得太快的年里，我难得地与各路好友聚首，在小城中四处游走，用美食作为冬日温暖。一顿火锅、数次炸鸡与不计其数的烧烤下肚后，回首远望来时方向，仿佛我与过去距离还不甚遥远，仿佛时光还没来得及形成沟壑，黄金时代余韵不绝，在我的心中激荡。</p>]]>
     </summary>
     <title>奔向 20 的我，与我 22 的故事</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -239,7 +239,7 @@
 <h2 id="太长不看：能用了吗？"><a href="#太长不看：能用了吗？" class="headerlink" title="太长不看：能用了吗？"></a>太长不看：能用了吗？</h2><p>能用了，甚至很好用。许多软件都提供 ARM 支持，x64 软件通过转译也能正常运行，除 Canon 的打印驱动外几乎没有不兼容。这里是常用软件及 Windows on ARM 体验对照表，后面 <a href="#%E4%BD%A0%E8%BF%99%20windows%20%E5%B9%B3%E6%9D%BF%E5%A5%BD%E7%94%A8%E5%90%97%EF%BC%9F">体验</a> 部分有各种场景的综合体验评分，可以作为参考。</p>]]>
     </summary>
     <title>2022 年，ARM Windows 笔记本能用了吗？</title>
-    <updated>2026-12-26T01:34:44.820Z</updated>
+    <updated>2026-12-27T02:35:47.007Z</updated>
   </entry>
   <entry>
     <author>
@@ -261,7 +261,7 @@
 <p>但当我百无聊赖坐在电脑前，望向放在桌上吃了两周灰的 CanoKey，我又感觉可以试试看。就算不把它作为主要认证方式，至少玩玩看嘛。于是，在我花费大半个上午生成 key，再将 Windows 的 <code>gpg-agent</code> 塞进不支持访问 USB 设备更别说 CanoKey 的 WSL 1 之后，我写下这篇文章作为记录，以便此后能随时回顾，希望能帮助到同样有需求的人。</p>]]>
     </summary>
     <title>优雅地在 WSL 1 上使用 CanoKey 进行 PGP 认证</title>
-    <updated>2026-12-26T01:34:44.819Z</updated>
+    <updated>2026-12-27T02:35:47.007Z</updated>
   </entry>
   <entry>
     <author>
@@ -286,7 +286,7 @@
 <p>如果亮机卡也是 N 卡，在刷写原 vBIOS 时需要手动指定设备序号：首先执行 <code>nvflash64.exe --list</code> ，此时应当会出现一个列表，其中格式如下：</p>]]>
     </summary>
     <title>刷写 vBIOS 途中断电，我的自救复盘</title>
-    <updated>2026-12-26T01:34:44.819Z</updated>
+    <updated>2026-12-27T02:35:47.007Z</updated>
   </entry>
   <entry>
     <author>
@@ -311,7 +311,7 @@
 </blockquote>]]>
     </summary>
     <title>2022 年，使用 Windows Phone 7 天</title>
-    <updated>2026-12-26T01:34:44.818Z</updated>
+    <updated>2026-12-27T02:35:47.006Z</updated>
   </entry>
   <entry>
     <author>
@@ -340,7 +340,7 @@
 </blockquote>]]>
     </summary>
     <title>在 OpenWrt 上打造 Rickroll 访客 Wi-Fi</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -366,7 +366,7 @@
 </blockquote>]]>
     </summary>
     <title>航道，四季与歌：2021 的年度总结</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -415,7 +415,7 @@
 <p>如上所示，我并没有给自己攒出一台秒天秒地的 <ruby><rb>台机</rb><rt>空气</rt></ruby> ，在 2021 年的今天，我不得不在 <ruby><rb>配置</rb><rt>预算</rt></ruby> 上做出不少妥协。好在以前从未将这么强悍的配置（即使中端）作为主力，这些妥协并没有影响我的体验，倒很适合我反复考量这两台机器的使用场景与职能。以下是我考量过后的结果：</p>]]>
     </summary>
     <title>一把钥匙一把锁，我的双 PC 工作流</title>
-    <updated>2026-12-26T01:34:44.818Z</updated>
+    <updated>2026-12-27T02:35:47.006Z</updated>
   </entry>
   <entry>
     <author>
@@ -436,7 +436,7 @@
 <p>因为不同设备的屏幕分辨率、刷新率不尽相同，使用 Indirect Display 还得信任签名时使用的证书，因此本文不会提供编译好的版本。不过编译并不复杂，具备计算机基础知识即可。</p>]]>
     </summary>
     <title>使用 Indirect Display 虚拟显示器，全屏 Moonlight 串流</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -454,7 +454,7 @@
 <p>STFW.info 将在 2022&#x2F;04&#x2F;22 过期，在这期间，对原域名已迁移部分的访问将被重定向至 RachelT.one 对应的子域名，无需迁移部分保持不变；过期后，对 STFW.info 的访问将不再由我控制。若您收藏了过往文章或订阅了我博客的 RSS，建议在旧域名到期前尽快更新。我对域名迁移导致的不便深表歉意，欢迎您随时通过 <a href="https://rachelt.one/">RachelT.one</a> 中的联系方式向我反馈迁移后出现的问题。</p>]]>
     </summary>
     <title>STFW.info 现已正式迁移至 RachelT.one！</title>
-    <updated>2026-12-26T01:34:44.818Z</updated>
+    <updated>2026-12-27T02:35:47.006Z</updated>
   </entry>
   <entry>
     <author>
@@ -472,7 +472,7 @@
 <p>和我经历过的那么多重要节点一样，在结果揭晓的那一瞬间，我的内心平静似水。和我经历过的那么多重要节点一样，它留下了又一次深刻的意难平。我释然了吗？我不知道。</p>]]>
     </summary>
     <title>迎接又一次意难平</title>
-    <updated>2026-12-26T01:34:44.817Z</updated>
+    <updated>2026-12-27T02:35:47.005Z</updated>
   </entry>
   <entry>
     <author>
@@ -497,6 +497,6 @@
 <p>不管哪方面出问题，一旦危及到数据，那都不是小问题。有谁希望自己珍贵的个人文件，比如写到一半的策划书、没来得及剪辑的视频、旧手机上存着的照片等等在某一天突然离自己而去呢？云端备份、存储是个不错的选择，但完善的数据备份绝不能只有云端。本文大致介绍了一些我使用的工具，主要面向 Windows &#x2F; Linux 与 Android，也可能包含面向 Apple 大家族的内容。总之，从云端备份开始吧。</p>]]>
     </summary>
     <title>从本地到云端，我的数据备份方案</title>
-    <updated>2026-12-26T01:34:44.818Z</updated>
+    <updated>2026-12-27T02:35:47.006Z</updated>
   </entry>
 </feed>
